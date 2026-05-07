@@ -13,14 +13,14 @@ const api = axios.create({
 // Request interceptor to add auth headers
 api.interceptors.request.use(
   (config) => {
-    const tenantId = localStorage.getItem('tenant_id');
+    const tenantId = "jt_75d6d4b08d2bbbfc83967e4cdbc6682e";
     const merchantId = localStorage.getItem('merchant_id');
 
     if (tenantId) {
-      config.headers['x-tenant'] = tenantId;
+      config.headers['x-tenant-id'] = tenantId;
     }
     if (merchantId) {
-      config.headers['X-Merchant-ID'] = merchantId;
+      config.headers['x-merchantid'] = merchantId;
     }
 
     return config;
