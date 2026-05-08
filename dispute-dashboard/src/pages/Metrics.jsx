@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import { NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { LineChart, BarChart3, Ticket } from 'lucide-react';
+import { LineChart, BarChart3, Ticket, List } from 'lucide-react';
 
 import Timeseries from './metrics/Timeseries';
 import MetricsView from './metrics/MetricsView';
 import TicketsView from './metrics/TicketsView';
+import DisputeOpenCounts from './DisputeOpenCounts';
 
 const subTabs = [
   { path: '/metrics/timeseries', label: 'Timeseries', icon: LineChart },
+  { path: '/metrics/open-counts', label: 'Dispute Open Counts', icon: List },
   { path: '/metrics/metrics', label: 'Metrics', icon: BarChart3 },
   { path: '/metrics/tickets', label: 'Tickets', icon: Ticket },
 ];
@@ -60,6 +62,7 @@ export default function Metrics() {
           <Routes>
             <Route path="/" element={<Timeseries />} />
             <Route path="/timeseries" element={<Timeseries />} />
+            <Route path="/open-counts" element={<DisputeOpenCounts />} />
             <Route path="/metrics" element={<MetricsView />} />
             <Route path="/tickets" element={<TicketsView />} />
           </Routes>

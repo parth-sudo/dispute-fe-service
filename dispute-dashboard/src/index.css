@@ -4,65 +4,174 @@
 
 @layer base {
   html {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
 
   body {
-    @apply antialiased bg-gray-50;
+    @apply antialiased bg-slate-50 text-slate-800;
   }
 }
 
 @layer components {
+  /* Modern Primary Button */
   .btn-primary {
-    @apply px-4 py-2 bg-primary-500 text-white rounded-lg font-medium
-           hover:bg-primary-600 transition-colors duration-200
-           disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply px-5 py-2.5 bg-indigo-600 text-white rounded-lg font-semibold text-sm
+           shadow-sm shadow-indigo-200
+           hover:bg-indigo-700 hover:shadow-md hover:shadow-indigo-300
+           active:scale-[0.98]
+           transition-all duration-200 ease-out
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100;
   }
 
+  /* Secondary Button */
   .btn-secondary {
-    @apply px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-lg font-medium
-           hover:bg-gray-50 transition-colors duration-200;
+    @apply px-5 py-2.5 bg-white text-slate-700 border border-slate-200 rounded-lg font-semibold text-sm
+           shadow-sm
+           hover:bg-slate-50 hover:border-slate-300 hover:text-slate-900
+           active:scale-[0.98]
+           transition-all duration-200 ease-out;
   }
 
-  .input-field {
-    @apply w-full px-4 py-2 border border-gray-300 rounded-lg
-           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
+  /* Ghost Button */
+  .btn-ghost {
+    @apply px-4 py-2 text-slate-600 rounded-lg font-medium text-sm
+           hover:bg-slate-100 hover:text-slate-900
+           active:scale-[0.98]
            transition-all duration-200;
   }
 
+  /* Modern Input Field */
+  .input-field {
+    @apply w-full px-4 py-2.5 bg-white border border-slate-200 rounded-lg text-sm
+           placeholder:text-slate-400
+           focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500
+           hover:border-slate-300
+           transition-all duration-200;
+  }
+
+  /* Card with better shadows */
   .card {
-    @apply bg-white rounded-xl shadow-sm border border-gray-200 p-6;
+    @apply bg-white rounded-xl shadow-sm shadow-slate-200/50 border border-slate-200 p-6
+           hover:shadow-md hover:shadow-slate-200/60
+           transition-shadow duration-300;
   }
 
-  .nav-tab {
-    @apply px-4 py-3 text-sm font-medium text-gray-600 border-b-2 border-transparent
-           hover:text-primary-600 transition-colors duration-200;
+  /* Static card (no hover) */
+  .card-static {
+    @apply bg-white rounded-xl shadow-sm shadow-slate-200/50 border border-slate-200 p-6;
   }
 
-  .nav-tab-active {
-    @apply text-primary-600 border-primary-500;
+  /* Sidebar navigation item */
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 mx-3 rounded-lg text-sm font-medium
+           text-slate-400 hover:text-white hover:bg-white/10
+           transition-all duration-200 ease-out;
   }
+
+  .nav-item-active {
+    @apply bg-indigo-600 text-white shadow-md shadow-indigo-900/20
+           hover:bg-indigo-600 hover:text-white;
+  }
+
+  /* Table styles */
+  .table-container {
+    @apply bg-white rounded-xl shadow-sm shadow-slate-200/50 border border-slate-200 overflow-hidden;
+  }
+
+  .table-header {
+    @apply bg-slate-50/80 border-b border-slate-200;
+  }
+
+  .table-row {
+    @apply border-b border-slate-100 last:border-0
+           hover:bg-slate-50/60
+           transition-colors duration-150;
+  }
+
+  /* Status badges */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+
+  .badge-green {
+    @apply badge bg-emerald-100 text-emerald-700 border border-emerald-200;
+  }
+
+  .badge-red {
+    @apply badge bg-rose-100 text-rose-700 border border-rose-200;
+  }
+
+  .badge-yellow {
+    @apply badge bg-amber-100 text-amber-700 border border-amber-200;
+  }
+
+  .badge-blue {
+    @apply badge bg-blue-100 text-blue-700 border border-blue-200;
+  }
+
+  .badge-gray {
+    @apply badge bg-slate-100 text-slate-700 border border-slate-200;
+  }
+
+  /* Section title */
+  .section-title {
+    @apply text-xl font-bold text-slate-900 tracking-tight;
+  }
+
+  .section-subtitle {
+    @apply text-sm text-slate-500 mt-1;
+  }
+
+  /* Page header */
+  .page-header {
+    @apply mb-8 pb-6 border-b border-slate-200;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-gray-100;
+  @apply bg-slate-100 rounded-full;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-gray-300 rounded-full;
+  @apply bg-slate-300 rounded-full;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-gray-400;
+  @apply bg-slate-400;
+}
+
+/* Focus visible for accessibility */
+*:focus-visible {
+  @apply outline-none ring-2 ring-indigo-500/30 ring-offset-2 ring-offset-white;
 }
 
 /* Monaco editor container */
 .monaco-editor-container {
-  @apply border border-gray-300 rounded-lg overflow-hidden;
+  @apply border border-slate-200 rounded-lg overflow-hidden shadow-inner;
+}
+
+/* Animation utilities */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Glass effect for overlays */
+.glass {
+  @apply bg-white/80 backdrop-blur-sm;
 }

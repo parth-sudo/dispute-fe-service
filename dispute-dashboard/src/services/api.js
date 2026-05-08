@@ -15,12 +15,16 @@ api.interceptors.request.use(
   (config) => {
     const tenantId = "jt_75d6d4b08d2bbbfc83967e4cdbc6682e";
     const merchantId = localStorage.getItem('merchant_id');
+    const loginToken = "f55612c2d0f46ab9bfe0cb1208df60";
 
     if (tenantId) {
       config.headers['x-tenant-id'] = tenantId;
     }
     if (merchantId) {
       config.headers['x-merchantid'] = merchantId;
+    }
+    if (loginToken) {
+      config.headers['x-web-logintoken'] = loginToken;
     }
 
     return config;
